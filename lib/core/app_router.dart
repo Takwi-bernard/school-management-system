@@ -8,6 +8,7 @@ import '../features/auth/sign_up_page.dart';
 import '../features/auth/parent_sign_up_page.dart';
 import '../features/auth/teacher_sign_up_page.dart';
 import '../features/auth/auth_gate.dart';
+import '../features/auth/auth_callback_page.dart';
 import '../features/teacher/teacher_home.dart';
 import '../features/parent/parent_home.dart';
 import '../features/parent/parent_fees.dart';
@@ -42,16 +43,11 @@ final appRouter = GoRouter(
   initialLocation: '/',
   routes: [
     GoRoute(path: '/', name: 'landing', pageBuilder: (c, s) => _page(const LandingPage(), s)),
-    // Google sign-in returns here. The session is already created by
-    // the time this route is reached (Supabase reads the sign-in code
-    // from the address when the app starts), so there is nothing to
-    // show: send the user to the home route, which takes a signed-in
-    // user on to their dashboard. Without this route the browser
-    // showed "Page Not Found" even though the login had worked.
+    // Google sign-in returns here, and this page takes the person
+    // straight to their own dashboard (no stop on the landing page).
     GoRoute(
       path: '/auth/callback',
-      redirect: (context, state) => '/',
-      pageBuilder: (c, s) => _page(const Scaffold(body: Center(child: CircularProgressIndicator())), s),
+      pageBuilder: (c, s) => _page(const AuthCallbackPage(), s),
     ),
     GoRoute(path: '/sign-in', name: 'sign-in', pageBuilder: (c, s) => _page(const SignInPage(), s)),
     GoRoute(path: '/sign-up', name: 'sign-up', pageBuilder: (c, s) => _page(const SignUpPage(), s)),
