@@ -123,7 +123,10 @@ Future<Uint8List> pnBuildCardPdf({
         pw.Text('${t('Principal\'s remark', 'Observation du Directeur')}: ${data.principalComment}', style: const pw.TextStyle(fontSize: 10)),
       ],
       pw.SizedBox(height: 22),
-      pw.Align(alignment: pw.Alignment.centerRight, child: buildStampBlock(branding.principalStamp)),
+      pw.Align(
+        alignment: pw.Alignment.centerRight,
+        child: buildSignatureBlock(stamp: branding.principalStamp, signature: branding.principalSignature, label: t('Principal', 'Le Directeur')),
+      ),
     ],
   ));
   return doc.save();

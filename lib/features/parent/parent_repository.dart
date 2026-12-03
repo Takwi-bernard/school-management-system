@@ -655,7 +655,7 @@ class ParentRepository {
         .select()
         .eq('school_id', schoolId)
         .eq('is_active', true)
-        .inFilter('asset_type', ['letterhead', 'principal_stamp', 'proprietor_stamp', 'discipline_master_stamp']);
+        .inFilter('asset_type', ['letterhead', 'principal_stamp', 'proprietor_stamp', 'discipline_master_stamp', 'principal_signature', 'proprietor_signature', 'secretary_signature']);
 
     final result = <String, String>{};
     for (final row in rows) {

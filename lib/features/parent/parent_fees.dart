@@ -1464,7 +1464,17 @@ Future<void> generateReceiptPdf({
       ),
     ),
     pw.SizedBox(height: 22),
-    pw.Align(alignment: pw.Alignment.centerRight, child: buildStampBlock(branding.proprietorStamp)),
+    pw.Row(
+      mainAxisAlignment: pw.MainAxisAlignment.end,
+      crossAxisAlignment: pw.CrossAxisAlignment.end,
+      children: [
+        if (branding.secretarySignature != null) ...[
+          buildSignatureBlock(signature: branding.secretarySignature, label: t('Issued by - Secretary', 'Émis par - Secrétaire'), width: 100),
+          pw.SizedBox(width: 16),
+        ],
+        buildSignatureBlock(stamp: branding.proprietorStamp, signature: branding.proprietorSignature, label: t('Proprietor', 'Le Promoteur'), width: 120, stampSize: 70),
+      ],
+    ),
     pw.SizedBox(height: 16),
     pw.Text(
       t('Generated automatically by the school management system.', 'Généré automatiquement par le système de gestion scolaire.'),

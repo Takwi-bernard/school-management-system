@@ -524,14 +524,12 @@ Future<void> generateReportCardPdf({
             pw.Text(t('Parent / Guardian', 'Parent / Tuteur'), style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700)),
           ],
         ),
-        pw.Column(
-          crossAxisAlignment: pw.CrossAxisAlignment.center,
-          children: [
-            buildStampBlock(branding.principalStamp, size: 80),
-            pw.Container(width: 130, height: 0.5, color: PdfColors.grey600),
-            pw.SizedBox(height: 3),
-            pw.Text(t('Principal', 'Le Directeur'), style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700)),
-          ],
+        buildSignatureBlock(
+          stamp: branding.principalStamp,
+          signature: branding.principalSignature,
+          label: t('Principal', 'Le Directeur'),
+          width: 140,
+          stampSize: 80,
         ),
       ],
     ),

@@ -366,7 +366,10 @@ class _ClassReportCardsPaneState extends ConsumerState<_ClassReportCardsPane> {
           pw.Align(alignment: pw.Alignment.centerLeft, child: pw.Text('Overall Average: ${data.overallAverage.toStringAsFixed(2)}', style: pw.TextStyle(fontWeight: pw.FontWeight.bold))),
           if (data.principalComment != null) pw.Padding(padding: const pw.EdgeInsets.only(top: 8), child: pw.Text('Remark: ${data.principalComment}')),
           pw.SizedBox(height: 20),
-          pw.Align(alignment: pw.Alignment.centerRight, child: buildStampBlock(branding.principalStamp)),
+          pw.Align(
+            alignment: pw.Alignment.centerRight,
+            child: buildSignatureBlock(stamp: branding.principalStamp, signature: branding.principalSignature, label: 'Principal'),
+          ),
         ]),
       ),
     ));

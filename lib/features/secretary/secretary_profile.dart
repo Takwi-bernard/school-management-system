@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../core/l10n/app_strings.dart';
+import '../../shared/signature_card.dart';
+import '../parent/parent_providers.dart' show officialBrandingProvider;
 import '../principal/principal_core.dart';
 import '../principal/principal_kit.dart';
 import '../proprietor/proprietor_ui.dart';
@@ -192,6 +194,16 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
                 ),
               ]),
             ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        PrReveal(
+          index: 3,
+          child: SignatureCard(
+            schoolId: p.schoolId,
+            assetType: SignatureTypes.secretary,
+            isFrench: _s.isFrench,
+            onChanged: () => ref.invalidate(officialBrandingProvider(p.schoolId)),
           ),
         ),
       ],

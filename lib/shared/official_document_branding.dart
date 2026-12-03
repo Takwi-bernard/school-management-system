@@ -18,12 +18,22 @@ class OfficialBranding {
   final pw.MemoryImage? proprietorStamp;
   final pw.MemoryImage? disciplineMasterStamp;
 
+  /// Hand signatures (drawn or uploaded by each signer). They are kept
+  /// apart from the stamps so a document can show both: the stamp
+  /// underneath, the signature across it.
+  final pw.MemoryImage? principalSignature;
+  final pw.MemoryImage? proprietorSignature;
+  final pw.MemoryImage? secretarySignature;
+
   const OfficialBranding({
     this.letterhead,
     this.letterheadAspectRatio,
     this.principalStamp,
     this.proprietorStamp,
     this.disciplineMasterStamp,
+    this.principalSignature,
+    this.proprietorSignature,
+    this.secretarySignature,
   });
 
   /// [assets] is the school_assets map already fetched via
@@ -42,6 +52,9 @@ class OfficialBranding {
       principalStamp: await _fetchStamp(assets['principal_stamp']),
       proprietorStamp: await _fetchStamp(assets['proprietor_stamp']),
       disciplineMasterStamp: await _fetchStamp(assets['discipline_master_stamp']),
+      principalSignature: await _fetchStamp(assets['principal_signature']),
+      proprietorSignature: await _fetchStamp(assets['proprietor_signature']),
+      secretarySignature: await _fetchStamp(assets['secretary_signature']),
     );
   }
 
@@ -160,6 +173,47 @@ pw.Widget buildFullWidthLetterhead({
     width: width,
     height: width / ratio,
     child: pw.Image(image, fit: pw.BoxFit.fill),
+  );
+}
+
+/// A signature line for an official document: the stamp (if any) sits
+/// underneath, the hand signature (if any) is laid across it, then the
+/// line and the signer's title. If neither image exists the space is
+/// still left blank above the line so the document can be signed by
+/// hand - exactly what the plain "line + title" used to do.
+pw.Widget buildSignatureBlock({
+  pw.MemoryImage? stamp,
+  pw.MemoryImage? signature,
+  required String label,
+  double width = 140,
+  double stampSize = 80,
+}) {
+  final hasStamp = stamp != null;
+  final boxHeight = hasStamp ? stampSize : 46.0;
+  return pw.SizedBox(
+    width: width,
+    child: pw.Column(
+      mainAxisSize: pw.MainAxisSize.min,
+      crossAxisAlignment: pw.CrossAxisAlignment.center,
+      children: [
+        pw.SizedBox(
+          width: width,
+          height: boxHeight,
+          child: pw.Stack(
+            alignment: pw.Alignment.center,
+            children: [
+              if (stamp != null)
+                pw.Container(width: stampSize, height: stampSize, child: pw.Image(stamp, fit: pw.BoxFit.contain)),
+              if (signature != null)
+                pw.Container(width: width * 0.9, height: boxHeight * 0.62, child: pw.Image(signature, fit: pw.BoxFit.contain)),
+            ],
+          ),
+        ),
+        pw.Container(width: width, height: 0.5, color: PdfColors.grey600),
+        pw.SizedBox(height: 3),
+        pw.Text(label, style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700)),
+      ],
+    ),
   );
 }
 

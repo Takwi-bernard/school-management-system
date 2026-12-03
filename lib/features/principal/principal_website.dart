@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/l10n/app_strings.dart';
 import '../../core/supabase_providers.dart';
+import '../../shared/signature_card.dart';
 import '../parent/parent_providers.dart' show officialBrandingProvider;
 import '../proprietor/proprietor_format.dart';
 import '../proprietor/proprietor_ui.dart';
@@ -1217,8 +1218,8 @@ class _DocsState extends ConsumerState<PrincipalDocumentsPage> {
           PnNotice(
             icon: Icons.info_outline_rounded,
             text: s.pn(
-              'Only upload images you are authorised to use. Anyone who has the exact image link could view it, so do not upload a signature you want to keep private.',
-              'Ne téléversez que des images que vous avez le droit d\'utiliser. Toute personne ayant le lien exact de l\'image pourrait la voir : ne téléversez pas une signature que vous voulez garder privée.',
+              'Only upload images you are authorised to use. Anyone who has the exact image link could view it, so only use a signature image you are comfortable having printed on official documents.',
+              'Ne téléversez que des images que vous avez le droit d\'utiliser. Toute personne ayant le lien exact de l\'image pourrait la voir : n\'utilisez qu\'une signature que vous acceptez de voir imprimée sur des documents officiels.',
             ),
           ),
           const SizedBox(height: 16),
@@ -1230,6 +1231,15 @@ class _DocsState extends ConsumerState<PrincipalDocumentsPage> {
                 SizedBox(width: w, child: _card(t, docs[t], theme)),
             ]);
           }),
+          const SizedBox(height: 22),
+          Text(s.pn('Your signature', 'Votre signature'), style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w900)),
+          const SizedBox(height: 10),
+          SignatureCard(
+            schoolId: widget.schoolId,
+            assetType: SignatureTypes.principal,
+            isFrench: s.isFrench,
+            onChanged: () => ref.invalidate(officialBrandingProvider(widget.schoolId)),
+          ),
         ],
       ),
     );
